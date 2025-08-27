@@ -10,9 +10,9 @@ use std::{
 use retour::static_detour;
 use utils::w;
 use windows::{
-    core::{HSTRING, PCSTR, PCWSTR},
+    core::{BOOL, HSTRING, PCSTR, PCWSTR},
     Win32::{
-        Foundation::{BOOL, HANDLE, HWND},
+        Foundation::{HANDLE, HWND},
         Media::Audio::{HWAVEOUT, WAVEHDR},
         System::{
             LibraryLoader::{GetModuleHandleW, GetProcAddress},
@@ -68,6 +68,7 @@ fn inject_all() -> Result<()> {
 }
 
 /// Called whenever `MessageBoxW` is invoked in the process.
+#[allow(unused_variables)]
 fn messageboxw_detour(hwnd: HWND, text: PCWSTR, _caption: PCWSTR, msgbox_style: u32) -> c_int {
     // Call the original `MessageBoxW`, but replace the caption
     let replaced_caption = w!("Detoured!");
