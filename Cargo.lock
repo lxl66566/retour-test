@@ -15,6 +15,7 @@ name = "audiospeedhackcli"
 version = "0.1.0"
 dependencies = [
  "dll-syringe",
+ "windows",
 ]
 
 [[package]]

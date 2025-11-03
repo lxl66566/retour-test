@@ -4,4 +4,3 @@ macro_rules! w {
         PCWSTR::from_raw(HSTRING::from($x).as_ptr())
     };
 }
-pub(crate) use w;
